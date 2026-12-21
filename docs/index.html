@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deskriptor Animasi</title>
+<meta name="description" content="Ubah script cerita jadi deskripsi gerakan untuk animator. Gratis, model AI berjalan di komputermu sendiri.">
+<style>
+  :root {
+    --bg: #f6f5f1; --kartu: #ffffff; --teks: #1f1f1c; --redup: #6b6a63; --garis: #e3e1d9;
+    --aksen: #2f5d50; --aksen-terang: #e6efe9; --peringatan: #8a5a00; --galat: #a32020;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161614; --kartu: #1f1f1c; --teks: #ecebe6; --redup: #9c9a91; --garis: #33322d;
+            --aksen: #7fb8a4; --aksen-terang: #23302b; --peringatan: #e0b25a; --galat: #ff8a8a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--teks);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.15rem; margin: 32px 0 12px; }
+  h4 { margin: 14px 0 4px; font-size: .95rem; }
+  .sub { color: var(--redup); margin: 0 0 24px; }
+  .kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+  label.pilihan { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--garis);
+                  border-radius: 10px; cursor: pointer; margin-bottom: 8px; }
+  label.pilihan:has(input:checked) { border-color: var(--aksen); background: var(--aksen-terang); }
+  label.pilihan input { margin-top: 5px; }
+  .redup { color: var(--redup); font-size: .9rem; }
+  .panel { margin: 10px 0 0 4px; }
+  .baris { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  input[type=text], select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--garis);
+                                      border-radius: 8px; padding: 8px 10px; }
+  input[type=text] { min-width: 240px; }
+  textarea { width: 100%; min-height: 220px; resize: vertical; line-height: 1.5; }
+  button { font: inherit; border: 1px solid var(--garis); background: var(--kartu); color: var(--teks);
+           border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--aksen); }
+  button.utama { background: var(--aksen); border-color: var(--aksen); color: #fff; font-weight: 600; padding: 10px 22px; }
+  @media (prefers-color-scheme: dark) { button.utama { color: #10201a; } }
+  button:disabled { opacity: .5; cursor: default; }
+  pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; }
+  pre { background: var(--bg); border: 1px solid var(--garis); border-radius: 8px; padding: 8px 10px; overflow-x: auto; margin: 6px 0; }
+  details.bantuan summary { cursor: pointer; color: var(--aksen); }
+  .catatan { border-left: 3px solid var(--peringatan); padding: 6px 12px; color: var(--peringatan); margin: 8px 0; }
+  #status { font-weight: 600; margin: 16px 0 6px; min-height: 1.5em; }
+  #log { font: .8rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 220px; overflow-y: auto;
+         background: var(--kartu); border: 1px solid var(--garis); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; }
+  #log:empty { display: none; }
+  #log .peringatan { color: var(--peringatan); } #log .galat { color: var(--galat); font-weight: 600; } #log .redup { color: var(--redup); }
+  .beat header { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 1.05rem; }
+  .beat .no { background: var(--aksen); color: var(--kartu); border-radius: 999px; min-width: 26px; text-align: center; font-size: .85rem; font-weight: 700; }
+  .beat .tempo { margin-left: auto; color: var(--redup); font-size: .85rem; }
+  blockquote { margin: 10px 0; padding: 2px 12px; border-left: 3px solid var(--garis); color: var(--redup); font-style: italic; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 10px 0 0; font-size: .93rem; }
+  dt { color: var(--redup); } dd { margin: 0; }
+  .beda { margin-top: 12px; font-size: .93rem; } .beda ul { margin: 4px 0 0; padding-left: 20px; }
+  details.kamus summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .jumlah { color: var(--redup); font-weight: 400; font-size: .95rem; }
+  #unduhan { margin-top: 20px; }
+  footer { margin-top: 48px; color: var(--redup); font-size: .85rem; }
+  a { color: var(--aksen); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Deskriptor Animasi</h1>
+  <p class="sub">Tempel script cerita, lalu dapatkan deskripsi gerakan per adegan: latar, gerakan tiap bagian
+    tubuh, pose, tempo, ekspresi, dan kamus aksi. Gratis: model AI berjalan di komputermu sendiri, dan scriptmu
+    tidak dikirim ke server mana pun.</p>
+
+  <section class="kartu">
+    <h2 style="margin-top:0">1. Mesin AI</h2>
+    <label class="pilihan">
+      <input type="radio" name="mesin" value="webllm" checked>
+      <span><b>Di dalam browser</b> (tanpa instalasi)<br>
+        <span class="redup">Model diunduh sekali ke browser, lalu berjalan di GPU komputermu. Butuh Chrome atau Edge terbaru.</span></span>
+    </label>
+    <div id="panel-webllm" class="panel">
+      <div class="baris">
+        <select id="webllm-model">
+          <option value="Qwen2.5-7B-Instruct-q4f16_1-MLC">Qwen2.5 7B: paling teliti (unduh ±4,5 GB, butuh GPU ±5 GB)</option>
+          <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">Qwen2.5 3B: sedang (±2 GB, GPU ±2,5 GB)</option>
+          <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen2.5 1.5B: cepat tapi kurang detail (±1 GB, GPU ±1,6 GB)</option>
+        </select>
+      </div>
+      <p id="peringatan-webgpu" class="catatan" hidden>Browser ini tidak mendukung WebGPU, jadi mode ini tidak bisa
+        dipakai di sini. Pakai Chrome atau Edge terbaru di komputer dengan GPU, atau pilih mesin Ollama.</p>
+    </div>
+
+    <label class="pilihan">
+      <input type="radio" name="mesin" value="ollama">
+      <span><b>Ollama di komputermu</b><br>
+        <span class="redup">Untuk yang sudah memasang <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a>. Bisa memakai model lebih besar.</span></span>
+    </label>
+    <div id="panel-ollama" class="panel" hidden>
+      <div class="baris">
+        <input type="text" id="ollama-host" value="http://localhost:11434" aria-label="Alamat Ollama">
+        <input type="text" id="ollama-model" value="qwen2.5:7b" aria-label="Nama model Ollama">
+      </div>
+      <details class="bantuan">
+        <summary>Cara mengizinkan halaman ini memakai Ollama (sekali saja)</summary>
+        <p>1. Unduh model: <code>ollama pull qwen2.5:7b</code></p>
+        <p>2. Izinkan halaman ini (<code id="asal-halaman"></code>) mengakses Ollama:</p>
+        <p class="redup">Windows (Command Prompt), lalu keluar dari Ollama di tray dan buka lagi:</p>
+        <pre>setx OLLAMA_ORIGINS "https://aarongho.github.io"</pre>
+        <p class="redup">Mac, lalu keluar dari Ollama dan buka lagi:</p>
+        <pre>launchctl setenv OLLAMA_ORIGINS "https://aarongho.github.io"</pre>
+        <p class="redup">Linux (systemd): jalankan <code>sudo systemctl edit ollama</code>, tambahkan dua baris di bawah,
+          lalu <code>sudo systemctl restart ollama</code></p>
+        <pre>[Service]
+Environment="OLLAMA_ORIGINS=https://aarongho.github.io"</pre>
+        <p class="redup">Kalau browser menanyakan izin mengakses perangkat di jaringan lokal, pilih Izinkan.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="kartu">
+    <h2 style="margin-top:0">2. Script cerita</h2>
+    <textarea id="script" placeholder="Tempel script ceritamu di sini (bahasa Indonesia atau Inggris)..."></textarea>
+    <div class="baris">
+      <button id="tombol-contoh" type="button">Pakai contoh</button>
+      <label class="redup">atau buka file .txt <input type="file" id="file-script" accept=".txt,text/plain"></label>
+    </div>
+    <div class="baris">
+      <label><input type="checkbox" id="pakai-cek" checked> Cek ulang setiap beat
+        <span class="redup">(lebih lama, tapi narasi dan aksi karangan dibuang)</span></label>
+    </div>
+    <div class="baris">
+      <button id="tombol-proses" class="utama" disabled>Proses</button>
+      <span class="redup" id="info-kamus"></span>
+    </div>
+  </section>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="log"></div>
+
+  <div id="unduhan" class="baris" hidden>
+    <button id="unduh-md">Unduh hasil (.md)</button>
+    <button id="unduh-json">Unduh hasil (.json)</button>
+  </div>
+  <div id="hasil"></div>
+
+  <footer>
+    <div class="baris">
+      <button id="unduh-kamus" type="button">Unduh kamus aksi</button>
+      <button id="hapus-kamus" type="button">Hapus kamus</button>
+    </div>
+    <p>Kamus aksi (definisi gerakan dasar) disimpan di browser ini supaya aksi yang sama tidak perlu dijelaskan ulang.
+      Ada juga versi baris perintah (Python) di <a href="https://github.com/Aarongho/deskriptor-animasi">GitHub</a>.</p>
+    <p>Hasil dibuat oleh model AI kecil: periksa sebelum dipakai, terutama terjemahan istilah dan siapa melakukan apa.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

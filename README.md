@@ -14,6 +14,17 @@ Contoh potongan hasil:
 > **Di adegan ini (Budi, sedih, hujan):** langkah lebih pendek, kepala menunduk ±30°, tangan di saku
 > jadi lengan tidak berayun, bahu sedikit membungkuk…
 
+## Pakai langsung di browser
+
+**https://aarongho.github.io/deskriptor-animasi/**
+
+Tanpa instalasi: model AI diunduh sekali ke browser dan berjalan di GPU komputermu (Chrome/Edge terbaru).
+Kalau sudah punya Ollama, halaman itu juga bisa memakai Ollama di komputermu (petunjuknya ada di halaman).
+Kode versi web ada di folder `docs/`; prompt-nya diekspor dari `deskripsi.py` lewat
+`python tools/ekspor_prompt.py`, jadi versi web dan versi Python selalu memakai prompt yang sama.
+
+## Versi baris perintah (Python)
+
 **Gratis & offline**: memakai model AI open-source yang jalan di komputermu sendiri lewat
 [Ollama](https://ollama.com). Tidak ada biaya per pemakaian dan tidak perlu API key.
 
@@ -23,6 +34,9 @@ Contoh potongan hasil:
 
 ```
 script cerita
+   │
+   ├─ 0. Latar      → seluruh script dibaca sekali: lokasi, waktu, suasana, keadaan tiap tokoh, dan
+   │                  arti istilah penting ("railing" = pagar kapal). Dipakai di semua langkah berikutnya.
    │
    ├─ 1. Ekstraksi  → dipecah jadi "beat": satu aksi fisik oleh satu karakter, berurutan
    │                  ("Budi berhenti, menoleh, lalu tersenyum" = 3 beat; dialog = beat "berbicara").

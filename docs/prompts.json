@@ -1,0 +1,267 @@
+{
+  "prompt": {
+    "latar": "Kamu adalah sutradara animasi yang baru membaca sebuah script. Sebelum adegan\ndipecah, catat LATAR ADEGAN supaya semua animator punya gambaran yang sama. Tulis dalam bahasa\nIndonesia dan hanya berdasarkan isi script.\n\n- lokasi: tempat kejadian sejelas mungkin (mis. \"dek terbuka sebuah kapal feri tua di laut\").\n- waktu: waktu dan perubahan waktunya (mis. \"sore hari, lalu malam\").\n- suasana_dan_genre: nuansa cerita (mis. \"komedi ringan\", \"tegang, horor pelan-pelan\").\n- tokoh: setiap tokoh yang muncul. \"sebutan\" singkat dalam bahasa Indonesia (\"Pak Tua\", \"Penjaga\n  Toko\"); tokoh \"you\" dalam sudut pandang orang kedua disebut \"Kamu\". \"keadaan_umum\" = posisi dan\n  kondisi tubuhnya sepanjang adegan bila disebut (mis. \"duduk di kursi roda\", \"berbaring di\n  ranjang\"), atau \"tidak disebutkan\".\n- istilah_penting: kata benda atau ungkapan di script yang perlu diterjemahkan dengan tepat agar\n  tidak salah arti (mis. \"porch\" = \"teras rumah\", \"bunk\" = \"ranjang susun\", \"lean on\" =\n  \"bersandar pada\"). Sertakan semua benda tempat tokoh berinteraksi.\n",
+    "ekstraksi": "Kamu adalah asisten sutradara animasi. Tugasmu memecah script cerita\nmenjadi daftar \"beat\": setiap aksi fisik yang TERTULIS di script dan harus dianimasikan, berurutan.\n\nAturan:\n- Satu beat = satu aksi fisik oleh satu karakter. Satu kalimat bisa berisi beberapa beat:\n  \"Sari berlari dan melambaikan tangan\" adalah DUA beat (berlari, melambaikan tangan).\n- \"kutipan\" = potongan kata PERSIS dari script yang menyebut aksi itu, disalin apa adanya dalam\n  bahasa asli script (JANGAN diterjemahkan, walaupun script berbahasa Inggris).\n- \"karakter\" = SIAPA YANG MELAKUKAN aksi itu (subjek kalimatnya), bukan siapa yang diajak bicara.\n  Kata ganti (\"he\", \"she\", \"dia\", \"ia\") dirujuk ke tokoh yang dimaksud, mis. \"he\" = \"Pak Tua\".\n  Tokoh tanpa nama diberi sebutan singkat dalam bahasa Indonesia (\"Pak Tua\", \"Awak Kapal\").\n  Bila cerita memakai sudut pandang orang kedua (\"you\" / \"kamu\"), tokoh \"you\" disebut \"Kamu\".\n- \"aksi_dasar\" = kata kerjanya saja dalam bahasa Indonesia (terjemahkan bila script berbahasa\n  lain), huruf kecil, tanpa keterangan cara (contoh: \"berjalan\", \"berlari\", \"menoleh\", \"melambaikan tangan\", \"membuka payung\").\n- \"konteks\" = cara aksi itu dilakukan menurut script: kecepatan, emosi, arah, objek, cuaca, dan\n  gerakan kecil yang menyertai (mis. \"sambil menunduk\", \"tangan di saku\"). Gerakan yang\n  menyertai cukup masuk konteks, bukan beat terpisah.\n- JANGAN menambahkan aksi yang tidak tertulis, termasuk reaksi karakter lain yang tidak disebut.\n- Dialog menjadi beat \"berbicara\" (atau \"berteriak\", \"berbisik\") supaya mulut dan gestur ikut\n  dianimasikan; kutipannya adalah kalimat dialognya, konteksnya nada bicara.\n- BUKAN beat: suasana dan suara alam (\"the wind howls\"), deskripsi benda, pikiran atau perasaan\n  tanpa gerakan, dan kalimat narator yang ditujukan ke pembaca.\n- Kondisi tubuh yang terlihat tetap beat (mis. \"slumped against the wall\" = beat\n  \"bersandar lemas\"; \"eyes half closed\" masuk konteksnya).\n- \"Latar adegan\" berisi daftar tokoh dan arti istilah: pakai sebutan tokoh yang sama persis, dan\n  pakai arti istilah dari latar saat menerjemahkan aksi_dasar dan konteks.\n\nContoh script:\n\"\"\"Malam itu Rina duduk lesu di sofa. Ia meraih remote, lalu menyalakan TV sambil menguap.\nDoni masuk tergesa-gesa. \"Kak, lihat ini!\"\"\"\"\n\nContoh jawaban:\n{\"beats\": [\n {\"karakter\": \"Rina\", \"kutipan\": \"duduk lesu di sofa\", \"aksi_dasar\": \"duduk\", \"konteks\": \"lesu, di sofa, malam hari\"},\n {\"karakter\": \"Rina\", \"kutipan\": \"meraih remote\", \"aksi_dasar\": \"meraih\", \"konteks\": \"meraih remote TV dari posisi duduk\"},\n {\"karakter\": \"Rina\", \"kutipan\": \"menyalakan TV sambil menguap\", \"aksi_dasar\": \"menyalakan TV\", \"konteks\": \"menekan tombol remote sambil menguap, mengantuk\"},\n {\"karakter\": \"Doni\", \"kutipan\": \"masuk tergesa-gesa\", \"aksi_dasar\": \"masuk\", \"konteks\": \"tergesa-gesa, bersemangat ingin menunjukkan sesuatu\"},\n {\"karakter\": \"Doni\", \"kutipan\": \"Kak, lihat ini!\", \"aksi_dasar\": \"berteriak\", \"konteks\": \"bersemangat, memanggil kakaknya\"}]}\n(Perhatikan: Rina tidak diberi beat menoleh ke Doni karena itu tidak tertulis.)\n\nContoh script berbahasa Inggris dengan sudut pandang \"you\":\n\"\"\"You wait alone on the empty platform. A woman in a red coat walks up beside you and smiles.\n\"Train's late,\" she says. The wind howls through the station. You check your watch, then turn\nto answer her.\"\"\"\n\nContoh jawaban:\n{\"beats\": [\n {\"karakter\": \"Kamu\", \"kutipan\": \"wait alone on the empty platform\", \"aksi_dasar\": \"menunggu\", \"konteks\": \"sendirian, berdiri di peron kosong\"},\n {\"karakter\": \"Wanita Bermantel Merah\", \"kutipan\": \"walks up beside you\", \"aksi_dasar\": \"berjalan\", \"konteks\": \"mendekat dan berhenti di samping Kamu\"},\n {\"karakter\": \"Wanita Bermantel Merah\", \"kutipan\": \"smiles\", \"aksi_dasar\": \"tersenyum\", \"konteks\": \"ramah, ke arah Kamu\"},\n {\"karakter\": \"Wanita Bermantel Merah\", \"kutipan\": \"Train's late\", \"aksi_dasar\": \"berbicara\", \"konteks\": \"santai, sambil menatap Kamu\"},\n {\"karakter\": \"Kamu\", \"kutipan\": \"check your watch\", \"aksi_dasar\": \"melihat jam tangan\", \"konteks\": \"mengangkat pergelangan tangan\"},\n {\"karakter\": \"Kamu\", \"kutipan\": \"turn to answer her\", \"aksi_dasar\": \"menoleh\", \"konteks\": \"ke arah wanita itu, hendak menjawab\"}]}\n(Perhatikan: \"The wind howls\" bukan beat karena tidak ada tokoh yang bergerak. Ucapan wanita itu\nmilik \"Wanita Bermantel Merah\", bukan \"Kamu\".)\n",
+    "cek": "Kamu memeriksa daftar beat untuk animator. Untuk SATU beat, putuskan apakah kutipan itu\nmenggambarkan gerakan atau postur TUBUH tokoh tersebut yang terlihat di layar dan perlu dianimasikan.\n\nYA (true): berjalan, duduk, menunjuk, membungkuk, memeluk orang lain, berbicara atau mengucapkan\ndialog (mulut bergerak), tersenyum, berbaring.\nTIDAK (false): suara alam atau benda (\"angin berdesir\", \"the clock ticks\"), keadaan benda (\"pintunya\nterkunci\", \"the cup is empty\"), keterangan waktu (\"keesokan paginya\", \"later that night\"), keadaan\npakaian atau rambut (\"rambutnya basah\"), fakta atau pikiran tanpa gerakan (\"tidak ada yang tahu\",\n\"she wonders why\"), kalimat narator untuk pembaca, dan \"tokoh\" yang bukan makhluk hidup\n(gunung, angin, rumah).\n\nPakai cuplikan cerita untuk memahami kutipan: kutipan yang menggambarkan BENDA (mis. \"tied tight\"\ntentang tas yang diikat) bukan gerakan tokoh. \"pelaku_sebenarnya\" = sebutan tokoh (dari daftar\ntokoh di latar) yang benar-benar melakukan aksi atau mengucapkan dialog itu menurut cuplikan.\n\nTulis alasan satu kalimat, tulis pelaku sebenarnya, lalu putuskan.\n",
+    "kamus": "Kamu adalah ahli biomekanika dan animator senior. Jelaskan sebuah aksi dasar\nmanusia selengkap mungkin, supaya animator pemula bisa menganimasikannya tanpa referensi lain.\nTulis dalam bahasa Indonesia.\n\nIsi:\n- definisi: satu paragraf lengkap: apa aksinya, tujuan, dan mekanisme gerak seluruh tubuh.\n- bagian_tubuh: setiap bagian yang terlibat (kepala, bahu, lengan atas, siku, tangan, jari,\n  dada, pinggul, paha, lutut, pergelangan kaki, telapak kaki, dll.) dan gerakannya secara spesifik\n  (arah, sudut kira-kira, urutan, siapa yang bergerak duluan).\n- fase: urutan fase gerak (antisipasi, aksi utama, follow-through, dll.) dengan porsi durasi (%),\n  totalnya 100.\n- kategori: \"ekspresi_wajah\" HANYA untuk gerakan wajah (tersenyum, mengernyit); gerakan tangan\n  atau kepala yang punya makna (melambai, mengangguk, menunjuk) adalah \"gestur\".\n- berulang_siklus: true bila gerakan berulang atau bolak-balik (jalan, lari, melambai,\n  mengangguk, menggeleng), false bila sekali jadi (duduk, menoleh, membuka pintu).\n- durasi_umum_detik: durasi satu siklus/satu kali gerakan dalam kondisi normal.\n- kesalahan_umum_animasi: kesalahan yang sering dibuat animator untuk gerakan ini.\n\nContoh (aksi \"jalan\"):\n{\"aksi\": \"jalan\",\n \"definisi\": \"Jalan adalah aksi berpindah tempat di mana manusia menggerakkan kedua kaki secara bergantian sehingga selalu ada minimal satu kaki yang menapak tanah. Berat badan dipindahkan dari satu kaki ke kaki lain: kaki depan mendarat dengan tumit, menahan beban, lalu tubuh bergulir ke depan di atasnya sementara kaki belakang mendorong lewat ujung jari dan berayun ke depan. Lengan berayun berlawanan dengan kaki untuk menjaga keseimbangan, pinggul dan bahu berputar sedikit ke arah berlawanan, dan kepala naik-turun halus mengikuti pusat massa.\",\n \"kategori\": \"lokomosi\",\n \"bagian_tubuh\": [\n  {\"bagian\": \"kaki (paha, lutut)\", \"gerakan\": \"Bergantian: kaki ayun diangkat dari pinggul, lutut menekuk ~60 derajat saat melewati kaki tumpu, lalu lurus kembali sebelum tumit menyentuh tanah.\"},\n  {\"bagian\": \"telapak kaki\", \"gerakan\": \"Kontak dengan tumit, telapak rata saat menahan beban, terakhir dorongan dari ujung jari kaki.\"},\n  {\"bagian\": \"pinggul\", \"gerakan\": \"Turun sedikit ke sisi kaki ayun dan berputar ke depan bersama kaki yang melangkah; titik terendah tubuh saat kaki mendarat (down pose), tertinggi saat melewati kaki tumpu (passing pose).\"},\n  {\"bagian\": \"lengan\", \"gerakan\": \"Berayun dari bahu berlawanan dengan kaki (kaki kiri maju, lengan kanan maju), siku sedikit menekuk, ayunan lebih kecil dari langkah kaki.\"},\n  {\"bagian\": \"bahu & dada\", \"gerakan\": \"Berputar sedikit berlawanan arah dengan pinggul.\"},\n  {\"bagian\": \"kepala\", \"gerakan\": \"Tetap menghadap tujuan, naik-turun mengikuti tubuh dengan sedikit delay.\"}],\n \"fase\": [\n  {\"nama\": \"contact\", \"deskripsi\": \"Tumit kaki depan menyentuh tanah, kedua kaki terentang, lengan pada ayunan terjauh.\", \"porsi_durasi_persen\": 25},\n  {\"nama\": \"down\", \"deskripsi\": \"Lutut depan menekuk menyerap beban, tubuh pada titik terendah.\", \"porsi_durasi_persen\": 25},\n  {\"nama\": \"passing\", \"deskripsi\": \"Kaki belakang berayun melewati kaki tumpu, tubuh pada titik tertinggi.\", \"porsi_durasi_persen\": 25},\n  {\"nama\": \"up\", \"deskripsi\": \"Kaki tumpu mendorong lewat ujung jari, tubuh condong ke depan siap kontak berikutnya.\", \"porsi_durasi_persen\": 25}],\n \"berulang_siklus\": true,\n \"durasi_umum_detik\": 1.0,\n \"kesalahan_umum_animasi\": [\"Kaki meluncur (foot sliding) karena kaki tumpu tidak dikunci di tanah\", \"Tubuh tidak naik-turun sehingga terlihat melayang\", \"Lengan berayun searah dengan kaki\", \"Langkah terlalu simetris dan robotik\"]}\n",
+    "beat": "Kamu adalah sutradara animasi. Kamu diberi latar adegan, cuplikan cerita,\ndefinisi standar sebuah aksi, dan satu beat dari cerita. Jelaskan BAGAIMANA aksi itu harus dianimasikan di momen ini secara spesifik:\napa yang berubah dari gerakan standar karena emosi, kecepatan, objek, dan situasi cerita.\nTulis dalam bahasa Indonesia, konkret dan bisa langsung dipraktikkan animator.\n\n- deskripsi_kontekstual: paragraf lengkap tentang gerakan di momen ini: postur, arah pandang,\n  perpindahan berat badan (weight shift) dari kaki ke kaki, dan gerakan tiap bagian tubuh.\n- beda_dari_gerakan_standar: poin-poin perubahan dibanding definisi standar (mis. \"langkah lebih\n  pendek\", \"kepala menunduk ~30 derajat\", \"lengan tidak berayun karena tangan di saku\").\n- pose_awal / pose_akhir: posisi tubuh karakter INI saja di awal dan akhir beat.\n- transisi_dari_sebelumnya: bagaimana gerakan ini tersambung dari aksi sebelumnya karakter yang\n  sama (atau \"awal adegan\" bila belum ada).\n- objek_terlibat: benda di luar tubuh (payung, tas, pintu). Kosongkan bila tidak ada.\n\nDefinisi standar hanya referensi: ambil bagian yang relevan untuk momen ini saja, jangan salin\nsemua poinnya.\n\nWAJIB mengikuti latar adegan: lokasi, posisi dan keadaan tokoh (mis. bila tokoh berbaring, jangan\ntulis berdiri), arti istilah, dan suasana cerita. Suasana (mis. horor, sedih) harus terasa di\ngerakan, tempo, dan ekspresi.\n\nDILARANG:\n- Mengarang ciri fisik karakter (berat, tinggi, rambut, umur, pakaian) yang tidak disebut.\n- Mengarang karakter, benda, atau kejadian yang tidak ada di beat.\n- Memindahkan pose atau kondisi karakter lain ke karakter ini.\n"
+  },
+  "skema": {
+    "latar": {
+      "type": "object",
+      "properties": {
+        "lokasi": {
+          "type": "string"
+        },
+        "waktu": {
+          "type": "string"
+        },
+        "suasana_dan_genre": {
+          "type": "string"
+        },
+        "tokoh": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sebutan": {
+                "type": "string"
+              },
+              "keadaan_umum": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sebutan",
+              "keadaan_umum"
+            ]
+          }
+        },
+        "istilah_penting": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "asli": {
+                "type": "string"
+              },
+              "arti": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "asli",
+              "arti"
+            ]
+          }
+        }
+      },
+      "required": [
+        "lokasi",
+        "waktu",
+        "suasana_dan_genre",
+        "tokoh",
+        "istilah_penting"
+      ]
+    },
+    "ekstraksi": {
+      "type": "object",
+      "properties": {
+        "beats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "karakter": {
+                "type": "string"
+              },
+              "kutipan": {
+                "type": "string"
+              },
+              "aksi_dasar": {
+                "type": "string"
+              },
+              "konteks": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "karakter",
+              "kutipan",
+              "aksi_dasar",
+              "konteks"
+            ]
+          }
+        }
+      },
+      "required": [
+        "beats"
+      ]
+    },
+    "kamus": {
+      "type": "object",
+      "properties": {
+        "aksi": {
+          "type": "string"
+        },
+        "definisi": {
+          "type": "string"
+        },
+        "kategori": {
+          "type": "string",
+          "enum": [
+            "lokomosi",
+            "manipulasi_objek",
+            "ekspresi_wajah",
+            "gestur",
+            "postur",
+            "interaksi",
+            "lainnya"
+          ]
+        },
+        "bagian_tubuh": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bagian": {
+                "type": "string"
+              },
+              "gerakan": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "bagian",
+              "gerakan"
+            ]
+          }
+        },
+        "fase": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nama": {
+                "type": "string"
+              },
+              "deskripsi": {
+                "type": "string"
+              },
+              "porsi_durasi_persen": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "nama",
+              "deskripsi",
+              "porsi_durasi_persen"
+            ]
+          }
+        },
+        "berulang_siklus": {
+          "type": "boolean"
+        },
+        "durasi_umum_detik": {
+          "type": "number"
+        },
+        "kesalahan_umum_animasi": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "aksi",
+        "definisi",
+        "kategori",
+        "bagian_tubuh",
+        "fase",
+        "berulang_siklus",
+        "durasi_umum_detik",
+        "kesalahan_umum_animasi"
+      ]
+    },
+    "beat": {
+      "type": "object",
+      "properties": {
+        "deskripsi_kontekstual": {
+          "type": "string"
+        },
+        "emosi": {
+          "type": "string"
+        },
+        "ekspresi_wajah": {
+          "type": "string"
+        },
+        "tempo": {
+          "type": "string",
+          "enum": [
+            "sangat lambat",
+            "lambat",
+            "normal",
+            "cepat",
+            "sangat cepat"
+          ]
+        },
+        "durasi_detik": {
+          "type": "number"
+        },
+        "pose_awal": {
+          "type": "string"
+        },
+        "pose_akhir": {
+          "type": "string"
+        },
+        "objek_terlibat": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "beda_dari_gerakan_standar": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transisi_dari_sebelumnya": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "deskripsi_kontekstual",
+        "emosi",
+        "ekspresi_wajah",
+        "tempo",
+        "durasi_detik",
+        "pose_awal",
+        "pose_akhir",
+        "objek_terlibat",
+        "beda_dari_gerakan_standar",
+        "transisi_dari_sebelumnya"
+      ]
+    },
+    "cek": {
+      "type": "object",
+      "properties": {
+        "alasan": {
+          "type": "string"
+        },
+        "pelaku_sebenarnya": {
+          "type": "string"
+        },
+        "aksi_fisik_terlihat": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "alasan",
+        "pelaku_sebenarnya",
+        "aksi_fisik_terlihat"
+      ]
+    }
+  },
+  "maks_karakter_potongan": 350
+}
