@@ -399,6 +399,10 @@ async function init() {
   (navigator.gpu ? navigator.gpu.requestAdapter().catch(() => null) : Promise.resolve(null))
     .then((adapter) => { if (!adapter) $("peringatan-webgpu").hidden = false; });
   $("asal-halaman").textContent = location.origin;
+  // petunjuk OLLAMA_ORIGINS harus memakai alamat situs ini, di mana pun situsnya di-hosting
+  document.querySelectorAll("pre").forEach((el) => {
+    el.textContent = el.textContent.replaceAll("https://aarongho.github.io", location.origin);
+  });
   perbaruiMesin();
   perbaruiInfoKamus();
 
