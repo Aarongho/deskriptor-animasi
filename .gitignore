@@ -1,0 +1,6 @@
+# hasil run (dibuat ulang setiap kali program dijalankan)
+hasil.json
+hasil.md
+dataset.jsonl
+__pycache__/
+*.pyc
