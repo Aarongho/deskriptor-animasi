@@ -16,11 +16,12 @@ Contoh potongan hasil:
 
 ## Pakai langsung di browser
 
-**https://aarongho.github.io/deskriptor-animasi/**
+**https://deskriptor-animasi.vercel.app**
 
 Tanpa instalasi: model AI diunduh sekali ke browser dan berjalan di GPU komputermu (Chrome/Edge terbaru).
 Kalau sudah punya Ollama, halaman itu juga bisa memakai Ollama di komputermu (petunjuknya ada di halaman).
-Kode versi web ada di folder `docs/`; prompt-nya diekspor dari `deskripsi.py` lewat
+Kode versi web ada di folder `docs/` (di-hosting di Vercel sebagai situs statis: cukup unggah isi
+`docs/` apa adanya, tanpa build). Prompt-nya diekspor dari `deskripsi.py` lewat
 `python tools/ekspor_prompt.py`, jadi versi web dan versi Python selalu memakai prompt yang sama.
 
 ## Versi baris perintah (Python)
